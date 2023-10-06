@@ -1,0 +1,33 @@
+name: Update README
+
+on:
+  schedule:
+    - cron: '0 0 1 * *'
+  push: 
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 20
+
+      - name: Run script to update README
+        run: node update-readme.js  
+
+      - name: Commit and push changes
+        run: |
+          git config --global user.name "Asier Lara"
+          git config --global user.email "laraasier@gmail.com"
+          git add README.md
+          git commit --allow-empty -m "Update readme"
+          git push

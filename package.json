@@ -1,0 +1,7 @@
+{
+  "name": "readme",
+  "version": "1.0.0",
+  "main": "update-readme.js",
+  "author": "ElHombreSinNombre",
+  "license": "ISC"
+}
